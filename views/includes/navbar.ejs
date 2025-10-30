@@ -1,0 +1,124 @@
+<style>
+    .search-cont{
+        display: flex;
+        justify-content: space-around;
+    }
+    .search-btn{
+        transition: transform 0.3s ease;
+        background-color: #fe424d;
+        color: #fff;
+        border-radius: 25px;
+        /* outline: none; */
+         border: none;
+        padding: 0.5rem 1.5rem 0.5rem 1.5rem;
+    }
+
+    .search-btn i{
+        display: inline;
+        margin-right: 0.5rem;
+    }
+
+    .search-btn:hover{
+        background-color: #f5323f;
+        transform: scale(1.05);
+    }
+
+
+    input{
+        flex: 1;
+        background: transparent;
+        outline: 1px solid gray;
+        border: gray;
+    
+    }
+
+    .srch-box{
+        width: 15rem;
+        /* border: 2px solid black; */
+        height: 3rem;
+    }
+
+    .search-inp {
+        font-size: 1rem;
+        border-radius: 25px;
+        padding: 0.5rem 1.5rem 0.5rem 1.5rem;
+    }
+
+    .result-box{
+        color: black;
+        padding: 0%;
+        margin-top: 7px;
+        /* border: 1px solid black; */
+        max-height: 240px;
+        width: 14rem;
+        background-color: white;
+        overflow-y: hidden;
+        border-radius: 10px;
+        /* box-shadow: 1px .5px 1px 1px rgb(110, 109, 109); */
+        box-shadow: rgba(0, 0, 0, 0.3) 0px 6px 6px,
+                    rgba(0, 0, 0, 0.3) 0px 0px 5px inset;;
+        display: none;
+    }
+
+    .result-box ul li{
+        display: block;
+        width: 13rem;
+        /* border: 1px solid red; */
+        font-size: .9rem;
+        list-style: none;
+        border-radius: 3px;
+        padding: 8px 0px 8px 8px;
+        cursor: pointer;
+    }
+    .result-box ul li:hover{
+        background-color: #f0f0f0;
+        
+    }
+    .result-box ul{
+        padding: 10px 4px 0px 9px;
+        /* border: 1px solid green; */
+    }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+           
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+            <div class="navbar-nav">
+                <a class="nav-link" href="/listings">Explore</a>
+            </div>
+
+            <div class="ms-auto">
+                <form action="/listings" method="GET" class="search-cont">
+                    <div class="srch-box">
+                        <input class="search-inp" type="text" name="q" placeholder="Search destination" id="input-box"/>
+    
+                        <div class="result-box">
+                        </div>
+                    </div>
+                    <div class="">
+                        <button class="search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/listings/new">Airbnb your home</a>
+                <% if(!currUser) { %>
+                <a class="nav-link" href="/signup"><b>Sign up</b></a>
+                <a class="nav-link" href="/login"><b>Log in</b></a>
+                <% } %> <% if(currUser) { %>
+                <a class="nav-link" href="/logout">Log out</a>
+                <% } %>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<script src="/js/searchBar.js"></script>
